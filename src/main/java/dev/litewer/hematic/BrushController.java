@@ -110,7 +110,7 @@ public final class BrushController {
                 BrushItem.load(stack) / 24.0f);
         if (picked > 0.0f) {
             BrushItem.absorb(stack, picked, player, world.lastBrushPigment);
-            if (now - s.lastSoundTick >= 8L) {
+            if (s.lastSoundTick == Long.MIN_VALUE || now - s.lastSoundTick >= 8L) {
                 s.lastSoundTick = now;
                 BloodSounds.brush(level, hit.hitVec, picked);
             }
