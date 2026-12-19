@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hematic 1.12.2 — Blood Physics &amp; Bundled Gibbed</title>
+<style>
+:root{
+  --bg:#0c090b; --panel:#151013; --panel2:#1d1519; --line:#3a2229;
+  --text:#f0e6e9; --muted:#bda9b0; --dim:#8c777e;
+  --red:#e0243a; --red2:#ff4b5e; --darkred:#6d0b18; --gold:#e6b450;
+  --green:#5ee08a; --blue:#6cc7ff; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 500px at 15% -10%, #3a0a14 0%, transparent 60%),
+  radial-gradient(900px 500px at 100% 0%, #1a1018 0%, transparent 55%),
+  var(--bg);
+  color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--red2);text-decoration:none}
+a:hover{text-decoration:underline}
+header.hero{padding:56px 22px 42px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:84px 1fr;gap:24px;align-items:center}
+.hero-logo{width:84px;height:84px;border-radius:22px;box-shadow:0 0 0 1px #ffffff22,0 12px 40px #e0243a44;background:#170d11;object-fit:contain}
+h1{margin:0 0 6px;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em}
+h1 span{color:var(--red2)}
+.subtitle{margin:0;color:var(--muted);font-size:clamp(16px,2vw,20px);max-width:850px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);
+  border-radius:999px;background:#1a1014;color:#e7d7dc;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.badge.red{border-color:#7a1c2b;background:#2a0c13;color:#ff9eab}
+.badge.green{border-color:#245b37;background:#0e2418;color:#8ff0b0}
+.badge.blue{border-color:#214a66;background:#0c1b28;color:#9dd9ff}
+.badge.gold{border-color:#665021;background:#221b0b;color:#f2cf7e}
+.layout{max-width:1180px;margin:0 auto;padding:28px 22px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px}
+nav.toc{position:sticky;top:18px;align-self:start;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;font-size:13.5px;max-height:calc(100vh - 36px);overflow:auto}
+nav.toc strong{display:block;margin:0 0 8px;color:var(--red2);text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+nav.toc a{display:block;color:var(--muted);padding:4px 8px;border-radius:7px}
+nav.toc a:hover{background:#24151a;color:#fff;text-decoration:none}
+nav.toc .sub{padding-left:18px;font-size:12.5px}
+main{min-width:0}
+section{margin:0 0 34px;scroll-margin-top:20px}
+h2{font-size:27px;line-height:1.2;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+h2 .n{color:var(--red2);font-variant-numeric:tabular-nums;margin-right:8px}
+h3{font-size:19px;margin:24px 0 8px;color:#ffe3e7}
+h4{font-size:16px;margin:18px 0 6px;color:#ffd0d7}
+p{margin:8px 0 12px;color:#e3d5d9}
+ul,ol{padding-left:22px;color:#e3d5d9}
+li{margin:4px 0}
+code,kbd,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:#23161b;border:1px solid #3a2229;border-radius:5px;padding:1px 5px;font-size:.9em;color:#ffc0c8}
+pre{background:#0f0b0d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#e8d8dc;line-height:1.55}
+pre code{background:none;border:0;padding:0;color:inherit}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.callout{border:1px solid #5b2631;background:linear-gradient(180deg,#241015,#170c10);border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.callout.blue{border-color:#214a66;background:linear-gradient(180deg,#0e1c27,#0b131a)}
+.callout.green{border-color:#245b37;background:linear-gradient(180deg,#0f241a,#0b1510)}
+.callout.gold{border-color:#665021;background:linear-gradient(180deg,#221b0b,#151105)}
+.callout strong{color:#fff}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid #2c1b21;text-align:left;vertical-align:top}
+th{background:#1b1115;color:#ffd3da;font-weight:700;position:sticky;top:0}
+tr:nth-child(even) td{background:#120d0f}
+td code{white-space:nowrap;font-size:12px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.table-wrap table{margin:0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;color:#ffd9df}
+details[open] summary{margin-bottom:10px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.tag.world{background:#2a0c13;color:#ff9eab;border:1px solid #7a1c2b}
+.tag.client{background:#0c1b28;color:#9dd9ff;border:1px solid #214a66}
+.tag.gibbed{background:#221b0b;color:#f2cf7e;border:1px solid #665021}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:14px}
+.kv div:nth-child(odd){color:var(--dim)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 10px;color:var(--dim);font-size:13px}
+.small{font-size:12.5px;color:var(--dim)}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:#1b1115;border:1px solid #3a2229;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#e6cfd5}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.flow .step{background:#1a1014;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.flow .step b{display:block;color:var(--red2);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;max-height:none}
+  .g2,.g3,.flow{grid-template-columns:1fr}
+  .hero-inner{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <img class="hero-logo" src="src/main/resources/logo.png" alt="Hematic logo">
+    <div>
+      <h1>Hematic <span>1.12.2</span></h1>
+      <p class="subtitle">Blood physics, puddle simulation, per-pixel blood on items and armor, water cleaning, and a modified <strong>Gibbed</strong> dismemberment system bundled right inside the mod.</p>
+      <div class="badges">
+        <span class="badge red">Minecraft 1.12.2</span>
+        <span class="badge">Forge 14.23.5.2860</span>
+        <span class="badge green">Java 8 compatible</span>
+        <span class="badge blue">RLCraft Dregora / Cleanroom</span>
+        <span class="badge gold">Gibbed bundled</span>
+        <span class="badge">Hematic 0.14.1</span>
+        <span class="badge">Gibbed 1.0.5</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <strong>Contents</strong>
+  <a href="#overview">Overview</a>
+  <a href="#install">Install &amp; requirements</a>
+  <a href="#bundled-gibbed">Bundled Gibbed</a>
+  <a href="#blood-sim">Blood simulation</a>
+  <a class="sub" href="#damage">Damage &amp; impacts</a>
+  <a class="sub" href="#surfaces">Surfaces &amp; flows</a>
+  <a class="sub" href="#entities">Entities &amp; drips</a>
+  <a class="sub" href="#water">Water &amp; rain</a>
+  <a href="#items">Items, weapons &amp; armor</a>
+  <a href="#hud">HUD &amp; screen effects</a>
+  <a href="#gibbed-features">Gibbed features</a>
+  <a href="#brush">Cleaning brush</a>
+  <a href="#commands">Commands &amp; keybinds</a>
+  <a href="#config">Configuration</a>
+  <a class="sub" href="#cfg-world">World</a>
+  <a class="sub" href="#cfg-client">Client</a>
+  <a class="sub" href="#cfg-gibbed">Gibbed</a>
+  <a href="#compat">Compatibility</a>
+  <a href="#performance">Performance</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#build">Building &amp; tests</a>
+  <a href="#licenses">Licenses &amp; credits</a>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2><span class="n">01</span>Overview</h2>
+  <p><strong>Hematic</strong> is a blood simulation and visual-effects mod for Minecraft 1.12.2, ported from litewer's Hematic 0.14.1 to Forge/Cleanroom. Instead of spawning a few static particles, every hit feeds a server-authoritative simulation: ballistic droplets fly with gravity and drag, surfaces keep persistent blood canvases, spill fronts spread across block faces and pour over edges, creatures and equipment get bloodied, and water or rain washes it all away.</p>
+  <p>This build also <strong>bundles a modified copy of Gibbed 1.0.5</strong> (the client-side dismemberment mod by fonnymunkey, originally forked from iChun's MobDismemberment). Gibbed is rebuilt as part of the Hematic JAR, driven by Hematic's blood palette/volume hooks, and controlled from <code>config/hematic.cfg</code> instead of a separate Gibbed jar/config.</p>
+
+  <div class="grid g3">
+    <div class="card"><h3>Simulated blood</h3><p>Combat impacts, droplets, puddles, edge runs, ceiling drips, drying, rain washing, species palettes and footprints.</p></div>
+    <div class="card"><h3>Blood that stays with you</h3><p>Per-pixel persistent blood maps on held/dropped items, weapons, armor, and stackable items that still merge cleanly.</p></div>
+    <div class="card"><h3>Bundled Gibbed</h3><p>Dynamic gib pieces for vanilla and modded models, gore staining, particles, sounds, physics pushing, and Hematic burst/landing blood — all in one JAR.</p></div>
+  </div>
+
+  <div class="callout">
+    <strong>One JAR, two mod IDs.</strong> The built Hematic JAR registers both <code>hematic</code> and the bundled <code>gibbed</code> mod container. Do not install a separate <code>Gibbed-*.jar</code> beside it — duplicate mod IDs will fail to load. MixinBooter is required for the bundled Gibbed mixins; it is already part of RLCraft Dregora and Cleanroom stacks.
+  </div>
+</section>
+
+<section id="install">
+  <h2><span class="n">02</span>Install &amp; requirements</h2>
+  <div class="kv">
+    <div>Minecraft</div><div>1.12.2</div>
+    <div>Forge</div><div>14.23.5.2860 (tested baseline; older 14.23.5.2859+)</div>
+    <div>Java</div><div>Java 8 bytecode (runs on Java 8 RLCraft and Java 21 Cleanroom runtimes)</div>
+    <div>Required for bundled Gibbed</div><div><a href="https://github.com/CleanroomMC/MixinBooter">MixinBooter</a> (RLCraft Dregora ships <code>-mixinbooter-11.12.jar</code>). Hematic still loads gracefully without it, but bundled Gibbed parts stay disabled.</div>
+    <div>Optional compatibility</div><div>Mo' Bends, LLibrary, Lycanites Mobs, GeckoLib 3, AzureLib, BallisticBlood (optional; loaded reflectively)</div>
+  </div>
+
+  <h3>Installation</h3>
+  <ol>
+    <li>Build or obtain <code>hematic-1.12.2-forge-0.14.1.jar</code>.</li>
+    <li>Put it in the instance's <code>mods/</code> folder.</li>
+    <li><strong>Remove any separate <code>Gibbed-*.jar</code></strong> from the same <code>mods/</code> folder — the modified Gibbed is inside the Hematic JAR.</li>
+    <li>Install the same Hematic JAR on the server and clients if playing multiplayer.</li>
+    <li>Start the game once; <code>config/hematic.cfg</code> is generated with categories <code>world</code>, <code>client</code>, and <code>gibbed</code>.</li>
+  </ol>
+  <p class="small">The old standalone <code>config/gibbed.cfg</code> is no longer used by the bundled copy. Its settings live under the <code>gibbed</code> category of <code>config/hematic.cfg</code>.</p>
+</section>
+
+<section id="bundled-gibbed">
+  <h2><span class="n">03</span>Bundled Gibbed integration</h2>
+  <p>The bundled Gibbed code lives under <code>src/main/java/fonnymunkey/gibbed</code> and its assets under <code>src/main/resources/assets/gibbed</code>. It is the same modified Gibbed 1.0.5 source (Hematic hooks, fallback gib generator, heavier physics/push) packaged into the Hematic JAR, with these bundle-specific adaptations:</p>
+  <ul>
+    <li><strong>Single JAR, two mod containers.</strong> Hematic registers <code>hematic</code>; Gibbed registers <code>gibbed</code> (<code>clientSideOnly = true</code>). Both metadata entries are in <code>mcmod.info</code>.</li>
+    <li><strong>MixinBooter instead of a FermiumBooter coremod.</strong> The old standalone core plugin was replaced by <code>fonnymunkey.gibbed.GibbedMixinLoader</code> annotated with <code>@MixinLoader</code>. It queues the vanilla mixin config and optional compat configs only when the target mod is present.</li>
+    <li><strong>Hematic config is the single source of truth.</strong> <code>config/hematic.cfg</code>'s <code>gibbed</code> category is pushed into Gibbed's config holder at load; no separate <code>gibbed.cfg</code> is generated.</li>
+    <li><strong>Master switch.</strong> <code>gibbed.enabled=false</code> stops the bundled Gibbed code from spawning gib parts and turns off Hematic's server-side gib death burst sync; deaths fall back to vanilla death animations plus Hematic's own gore.</li>
+    <li><strong>Reflective Hematic bridge.</strong> Gibbed calls Hematic's <code>GibbedHooks</code> via reflection for entity pigment/volume (<code>hematicPigment</code>, <code>hematicBloodScale</code>), gib-created blood bursts, landing impacts and the enabled check. Standalone Gibbed builds still work without Hematic.</li>
+  </ul>
+  <div class="pill-list">
+    <span class="pill">mixins.gibbed.vanilla.json</span>
+    <span class="pill">mixins.gibbed.mobends.json</span>
+    <span class="pill">mixins.gibbed.llibrary.json</span>
+    <span class="pill">mixins.gibbed.lycanites.json</span>
+    <span class="pill">mixins.gibbed.geckolib.json</span>
+    <span class="pill">mixins.gibbed.geckolib.vanilla.json</span>
+    <span class="pill">mixins.gibbed.azurelib.json</span>
+  </div>
+  <p class="small">Optional mixin configs are gated by mod presence: <code>mobends</code>, <code>llibrary</code>, <code>lycanitesmobs</code>, <code>geckolib3</code>, and <code>azurelib</code>. The refmap <code>mixins.gibbed.refmap.json</code> is generated at build time by MixinGradle.</p>
+</section>
+
+<section id="blood-sim">
+  <h2><span class="n">04</span>Blood simulation</h2>
+
+  <h3 id="damage">Damage &amp; impacts</h3>
+  <p>Server-side <code>LivingDamageEvent</code> (post-armor final damage) drives blood volume, scaled by <code>world.bloodPerHp</code>, <code>world.brutality</code>, and per-species volume. <code>CombatImpact</code> classifies vanilla 1.12 damage sources into impact kinds:</p>
+  <ul>
+    <li><strong>Melee / slash / heavy / punch / headshot:</strong> directional cone + back-spray + wound stream; headshots above the entity's 76% height can emit extra head gore.</li>
+    <li><strong>Projectiles / arrows:</strong> line spray along the shot, puncture wound streams (<code>ArrowWounds</code>), exit-splash.</li>
+    <li><strong>Explosions:</strong> radial blast deaths (<code>blastDeath</code>) with wall/floor deposits and gore; explosion source positions are captured via <code>ExplosionEvent.Detonate</code>.</li>
+    <li><strong>Falls:</strong> reduced spray (<code>0.14×</code> reserve) and no fake mid-air wound stream.</li>
+  </ul>
+  <p>Every non-fall hit also calls <code>groundSplash</code> so blood always reaches the floor and begins pooling near the victim. Blood impact sounds use layered vanilla squish/splash/break sounds (<code>BloodSounds</code>); <code>world.bloodSounds=false</code> disables them.</p>
+
+  <h3 id="surfaces">Surfaces, puddles &amp; flow simulation</h3>
+  <div class="flow">
+    <div class="step"><b>01</b>Droplets collide with blocks/entities and deposit blood into the hit face's canvas.</div>
+    <div class="step"><b>02</b>Each face keeps a persistent <code>24×24</code> (576-cell) <code>BloodCanvas</code> with mass, wetness, pigments and age.</div>
+    <div class="step"><b>03</b>Wet spill fronts (<code>SurfaceFlow</code>) spread across the face, smear existing blood and pull over edges (<code>EdgeSpill</code>).</div>
+    <div class="step"><b>04</b>Blood drips from ceilings/edges as new droplets; films dry, fade, wash in rain, or stay forever with <code>fadeSeconds=0</code>.</div>
+  </div>
+  <ul>
+    <li><strong>Support geometry:</strong> collision-box sampling (<code>SurfaceGeometry</code>) handles fences, walls, gates, slabs, snow layers, non-full blocks and moving/removed supports; changed blocks queue updates and drop unsupported stains.</li>
+    <li><strong>Persistence:</strong> films/flows are stored in per-world <code>WorldSavedData</code> (<code>hematic_films</code>) and synced to watching players with dirty-budgeted chunk packets.</li>
+    <li><strong>Performance caps:</strong> per-chunk/per-dimension surface limits, flow/step budgets, max physical drop counts, and a per-tick simulation millisecond budget (<code>activeSpillBudgetMillis</code>).</li>
+    <li><strong>Rendering:</strong> <code>BloodRenderer</code> draws smoothed vertex-colored surface cells with wet gloss highlights, radial puddles, droplets and gore using an atlas/dynamic-texture pipeline; edges pull inward/fade toward empty neighbours to hide the 24×24 grid.</li>
+  </ul>
+
+  <h3 id="entities">Entities, footprints &amp; drips</h3>
+  <ul>
+    <li>Blood-bathe regions (head, torso, arms, legs, back, feet/whole body) are stored per entity UUID in <code>Coating</code>, synced to trackers, age/dry, wash off, and transfer on contact between entities.</li>
+    <li>Blood-soaked entities drip droplets (rate/work-capped) that hit floors/mobs/items; footprints and paw prints smear existing films and pick blood up onto boots/paws.</li>
+    <li>Entity blood uses <strong>per-region overlays</strong> on bipeds/quadrupeds via <code>BloodCoatRenderer</code> (with Mo' Bends matrix compatibility and skin-texture transparency masking) and whole-model fallback for other mobs.</li>
+    <li>Quantum of gore: optional crossed-plane 3D gore pieces (<code>GoreClient</code>/<code>GorePattern</code>) on brutal/lethal hits and gibs; <code>client.gore=false</code> hides them.</li>
+  </ul>
+
+  <h3 id="water">Water, rain &amp; cleaning</h3>
+  <ul>
+    <li>Flying droplets hitting water dissolve and spawn client-side dissolve clouds/rings (<code>WaterDissolve</code>, <code>WaterMesh</code>, <code>WaterBlood</code>).</li>
+    <li>Blocks/flow fronts covered by water wash away; exposed films wash in rain after <code>world.rainWashSeconds</code> if <code>world.rainWashesBlood=true</code>.</li>
+    <li>Bloody held items, armor, weapons, brushes and dropped items wash in water/rain gradually (eroding the item blood map).</li>
+  </ul>
+
+  <h3>Fluid palettes</h3>
+  <p>Blood is not always red: <code>BLOOD</code>, <code>ENDER</code>, <code>SLIME</code>, <code>MAGMA</code>, <code>INK</code>, <code>ICHOR</code>, <code>SCULK</code> palettes recolor droplets, surfaces, entity overlays, item maps, gore, HUD splatter and Gibbed bursts. Species profiles pick a palette and volume scale automatically; override any entity with <code>world.entityFluidProfiles</code>, e.g. <code>minecraft:enderman=ENDER,minecraft:blaze=MAGMA</code>.</p>
+</section>
+
+<section id="items">
+  <h2><span class="n">05</span>Items, weapons &amp; armor</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Persistent item blood</h3>
+      <p>Blood is stored on item stacks as a scalar amount, pigment, seed, and a persistent <code>16×16</code> per-pixel byte map. Blood stays with the stack across saves, inventory moves, drops, splits and merges.</p>
+    </div>
+    <div class="card">
+      <h3>Per-pixel item models</h3>
+      <p><code>BloodItemModels</code> wraps baked item models and emits red-tinted sub-quads only for blooded texture pixels. Winding follows the base quad so both faces of swords/blades render blood; blood quads sit slightly in front and skip the enchantment glint pass so blood stays topmost and hides glint.</p>
+    </div>
+    <div class="card">
+      <h3>Armor gores realistically</h3>
+      <p>Worn armor renders a 4× resolution blood-only dynamic texture generated from the item's map: bilinear map sampling, coherent multi-octave noise erosion, smooth alpha falloff, and strict base-texture alpha masking (&lt;50% alpha never gets blood). Works with Mo' Bends' animated armor wrappers.</p>
+    </div>
+    <div class="card">
+      <h3>Stackable bloody items</h3>
+      <p>Clean and bloody copies of stackable items still merge: <code>BloodStacking</code> detects the failed cursor/slot swap (including chests/containers) or newly picked-up stack, merges them, and unions blood maps so the resulting stack is bloody.</p>
+    </div>
+    <div class="card">
+      <h3>Weapons &amp; shields</h3>
+      <p>Vanilla swords, tools and shields keep weapon blood NBT (<code>WeaponBlood</code>) with pigmentation, washing, and after-hit flinging of droplets; active blocking shields get blood from splashes.</p>
+    </div>
+    <div class="card">
+      <h3>Dropped items</h3>
+      <p>Bloodied <code>EntityItem</code> stacks show puddles/drips, get hit by flying blood, stain ground puddles, wash in rain/water, and merge with inventory stacks on pickup.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hud">
+  <h2><span class="n">06</span>HUD &amp; screen effects</h2>
+  <ul>
+    <li><strong>Screen-edge vignette:</strong> blood splatter / low-health dark-red vignette (<code>blood_hud.png</code>, smooth 1024×1024 texture, linear filtering) scales with damage pulses, low health and blood coating; controlled by <code>client.screenBlood</code> and <code>client.screenBloodOpacity</code>.</li>
+    <li><strong>Kill splatter flash:</strong> when you kill a mob at close range and blood splatters on you, the server sends a <code>SplatterMessage</code>; the client plays a brief (~2.8 s) first-person splash using a high-resolution procedural splat mask plus animated running rivulets and leading droplets, all linear-filtered and smooth (no pixelation). Controlled by <code>client.killScreenSplatter</code>.</li>
+    <li><strong>Visual toggle:</strong> press <kbd>H</kbd> to show/hide all blood visuals; optional diagnostics overlay (<code>client.performanceOverlay</code>) shows surface/drop/atlas stats.</li>
+    <li><strong>World-space effects:</strong> puddles, films, wet highlights, droplets, impact mist, dissolve rings, 3D gore chunks, entity coating overlays and item/armor blood rendering.</li>
+  </ul>
+</section>
+
+<section id="gibbed-features">
+  <h2><span class="n">07</span>Bundled Gibbed features</h2>
+  <p>The bundled Gibbed 1.0.5 captures the dying entity's renderer/model and splits it into dynamic gib pieces (<code>GibGenerator</code>), then simulates them as client-side entities (<code>EntityGib</code>).</p>
+  <div class="grid g2">
+    <div class="card"><h3>Dynamic model gibs</h3><p>Generates pieces from vanilla <code>ModelRenderer</code> boxes, Mo' Bends parts, LLibrary advanced model parts, Lycanites OBJ models, GeckoLib 3 and AzureLib models. Has a render-capture fallback so off-screen/instant deaths still gib instead of falling back to the vanilla death animation.</p></div>
+    <div class="card"><h3>Hematic blood coupling</h3><p>Each gib inherits the source entity's Hematic pigment and volume scale, emits palette-matched bursts/trails/gore, splashes on landing, and reports exact landing hits to the server to paint persistent surfaces.</p></div>
+    <div class="card"><h3>Physics</h3><p>Heavier initial velocity, gravity/drag, water slowdown, rolling/sliding friction, collision-box push from gibs/players/mobs, momentum inheritance, and configurable lifetime/ground lifetime/collision width.</p></div>
+    <div class="card"><h3>Gore textures &amp; sounds</h3><p>Optional generic gore texture, random gore staining of entity-textured gibs with configurable coverage, vanilla blood particles or Hematic ballistic droplets, and Gibbed gib/land sounds (including April 1 variants).</p></div>
+  </div>
+  <h3>Gibbable entities &amp; blacklist</h3>
+  <p>By default nearly all living entities can gib (player chance and entity chance both 100%, explosions always gib and spawn all pieces). The default blacklist excludes slimes, magma cubes, ender dragon, Ice and Fire dragons/bosses, Lycanites bosses/elementals, Defiled Lands bosses, Better Nether fireflies, Charm spectres and all <code>srparasites:*</code>. It supports <code>namespace:*</code> wildcards and can be inverted into a whitelist.</p>
+</section>
+
+<section id="brush">
+  <h2><span class="n">08</span>Cleaning brush</h2>
+  <p><strong>Hematic Cleaning Brush</strong> (<code>hematic:brush</code>) is a single utility item:</p>
+  <ul>
+    <li><strong>Hold right-click and sweep</strong> across a surface to scrub blood into the brush; it smears/removes stain mass, accumulates bristle dirt/load and wear, and damages itself progressively.</li>
+    <li><strong>Shift + right-click on water</strong> rinses the brush clean (or stand in water and sweep); blood dissolves into the water.</li>
+    <li>Tooltip shows controls, bristle dirt percentage and rinse hint; bristles are tinted by absorbed pigment/load.</li>
+    <li>The brush can also be rinsed automatically by water/rain while held; brush blood washes off like other items.</li>
+  </ul>
+</section>
+
+<section id="commands">
+  <h2><span class="n">09</span>Commands &amp; keybinds</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Command</th><th>Permission</th><th>What it does</th></tr>
+    <tr><td><code>/hematic status</code></td><td>OP level 2</td><td>Prints loaded surface count, droplet count, active spill fronts and last blood tick time. Alias: <code>/hem</code>.</td></tr>
+    <tr><td><code>/hematic demo</code></td><td>OP 2, player</td><td>Fires a 12-volume blood burst from your eyes/look direction.</td></tr>
+    <tr><td><code>/hematic coat</code></td><td>OP 2, player</td><td>Coats yourself in an 8-volume blood splash (body regions + soles).</td></tr>
+    <tr><td><code>/hematic clear &lt;radius&gt;</code></td><td>OP 2</td><td>Removes surface films and active spills within <code>1..128</code> blocks, reporting how many surfaces were cleared.</td></tr>
+  </table></div>
+  <div class="kv">
+    <div>H</div><div>Toggle blood visuals on/off (client keybind, category Hematic).</div>
+    <div>Right-click sweep</div><div>Scrub blood with the Hematic brush.</div>
+    <div>Shift + right-click</div><div>Rinse brush on water.</div>
+  </div>
+</section>
+
+<section id="config">
+  <h2><span class="n">10</span>Configuration — <code>config/hematic.cfg</code></h2>
+  <p>All settings live in one Forge configuration file. Existing keys from earlier Hematic 1.12.2 builds keep their names; new settings are additive. Values marked <span class="tag world">world</span> are server-authoritative (on a dedicated server, set them server-side; client visual settings and Gibbed part settings are client-side).</p>
+
+  <details open id="cfg-world">
+    <summary>world — simulation &amp; gameplay</summary>
+    <div class="table-wrap"><table>
+      <tr><th>Key</th><th>Default</th><th>Range</th><th>Description</th></tr>
+      <tr><td><code>bloodPerHp</code></td><td>1.2</td><td>0–5</td><td>Blood volume per HP lost; does not alter damage.</td></tr>
+      <tr><td><code>brutality</code></td><td>2.0</td><td>0.25–4</td><td>Extra blood/gore volume multiplier for heavier splatter.</td></tr>
+      <tr><td><code>gibbedIntegration</code></td><td>true</td><td>bool</td><td>Let Hematic connect to Gibbed events: exact gib bursts, trails, landing splashes, surface stains, and server gib-death blood bursts.</td></tr>
+      <tr><td><code>gibbedBloodScale</code></td><td>2.5</td><td>0.25–8</td><td>Blood burst multiplier when an entity is gibbed.</td></tr>
+      <tr><td><code>itemStackMergeFix</code></td><td>true</td><td>bool</td><td>Let clean and bloody stackable items merge; the merged stack inherits the union blood map (blood prevails).</td></tr>
+      <tr><td><code>bloodSounds</code></td><td>true</td><td>bool</td><td>Layered vanilla wet/gore sounds on heavy impacts, gibs, landings and brush scrubbing.</td></tr>
+      <tr><td><code>entityDripping</code></td><td>true</td><td>bool</td><td>Blood-covered entities drip droplets onto the ground.</td></tr>
+      <tr><td><code>physicalSamples</code></td><td>128</td><td>32–160</td><td>Maximum simultaneous physical blood droplets.</td></tr>
+      <tr><td><code>activeSpillBudgetMillis</code></td><td>0.9</td><td>0.2–1.0</td><td>Per-tick millisecond budget for spread-front simulation steps.</td></tr>
+      <tr><td><code>spillStepsPerTick</code></td><td>24</td><td>1–48</td><td>Flow simulation steps attempted per tick (effective minimum 16).</td></tr>
+      <tr><td><code>activeSpills</code></td><td>64</td><td>4–96</td><td>Maximum concurrent wet spill fronts (effective minimum 44 for heavy spreading).</td></tr>
+      <tr><td><code>maxSurfacesPerDimension</code></td><td>4096</td><td>64–16384</td><td>Maximum stored stained block faces per dimension.</td></tr>
+      <tr><td><code>maxSurfacesPerChunk</code></td><td>96</td><td>8–512</td><td>Maximum stored stained faces per chunk.</td></tr>
+      <tr><td><code>dryingSeconds</code></td><td>360</td><td>10–3600</td><td>Seconds for surface blood to dry.</td></tr>
+      <tr><td><code>footprintsAndTransfer</code></td><td>true</td><td>bool</td><td>Entity contact transfer, footprints/paw prints and smearing.</td></tr>
+      <tr><td><code>rainWashesBlood</code></td><td>true</td><td>bool</td><td>Exposed blood surfaces are washed by rain.</td></tr>
+      <tr><td><code>rainWashSeconds</code></td><td>45</td><td>5–600</td><td>Seconds of exposed rainfall needed to wash a stain away.</td></tr>
+      <tr><td><code>fadeSeconds</code></td><td>0</td><td>0–7200</td><td>Lifetime after last deposit; 0 keeps stains indefinitely.</td></tr>
+      <tr><td><code>entityFluidProfiles</code></td><td><i>(empty)</i></td><td>string</td><td>Comma-separated overrides, e.g. <code>minecraft:enderman=ENDER,minecraft:blaze=MAGMA</code>.</td></tr>
+      <tr><td><code>spatterStyle</code></td><td>REALISTIC</td><td>REALISTIC / ARCADE</td><td>Arcade throws more blood faster/wider with a bigger hit mist.</td></tr>
+    </table></div>
+  </details>
+
+  <details open id="cfg-client">
+    <summary>client — visuals &amp; HUD</summary>
+    <div class="table-wrap"><table>
+      <tr><th>Key</th><th>Default</th><th>Range</th><th>Description</th></tr>
+      <tr><td><code>enabled</code></td><td>true</td><td>bool</td><td>Show Hematic blood visuals.</td></tr>
+      <tr><td><code>entityStains</code></td><td>true</td><td>bool</td><td>Show blood coatings on entities (data still stored when hidden).</td></tr>
+      <tr><td><code>gore</code></td><td>true</td><td>bool</td><td>Show visual gore pieces/chunks.</td></tr>
+      <tr><td><code>itemStains</code></td><td>true</td><td>bool</td><td>Show blood on items, weapons, armor, dropped items and brush bristles.</td></tr>
+      <tr><td><code>wetHighlights</code></td><td>true</td><td>bool</td><td>Wet gloss highlights on fresh blood.</td></tr>
+      <tr><td><code>smoothSpreading</code></td><td>true</td><td>bool</td><td>Interpolate/smooth spill fronts between ticks.</td></tr>
+      <tr><td><code>distanceLOD</code></td><td>true</td><td>bool</td><td>Reduce droplet geometry at distance.</td></tr>
+      <tr><td><code>performanceOverlay</code></td><td>false</td><td>bool</td><td>Show surface/drop/atlas diagnostics overlay.</td></tr>
+      <tr><td><code>screenBlood</code></td><td>true</td><td>bool</td><td>Show screen-edge blood vignette when hurt/low health/blood-soaked.</td></tr>
+      <tr><td><code>screenBloodOpacity</code></td><td>0.7</td><td>0–1</td><td>Maximum screen blood overlay opacity.</td></tr>
+      <tr><td><code>killScreenSplatter</code></td><td>true</td><td>bool</td><td>Show the high-definition first-person kill splatter flash with blood rivulets running down the screen.</td></tr>
+      <tr><td><code>bloodStyle</code></td><td>REALISTIC</td><td>REALISTIC / PIXEL</td><td>Blood rendering style preference.</td></tr>
+      <tr><td><code>renderer</code></td><td>AUTO</td><td>AUTO / COMPATIBLE / NATIVE</td><td>Renderer backend preference.</td></tr>
+      <tr><td><code>streamDetail</code></td><td>1</td><td>0–2</td><td>Droplet/stream detail level.</td></tr>
+      <tr><td><code>renderDistanceBlocks</code></td><td>48</td><td>8–128</td><td>Maximum distance (blocks) at which blood is drawn.</td></tr>
+      <tr><td><code>maxVisibleSurfaces</code></td><td>256</td><td>16–512</td><td>Maximum visible stained surfaces considered per frame.</td></tr>
+      <tr><td><code>ribbonSamples</code></td><td>256</td><td>32–384</td><td>Maximum simultaneous visible client droplets.</td></tr>
+      <tr><td><code>puddleOpacity</code></td><td>1.0</td><td>0.1–1</td><td>Surface blood opacity multiplier.</td></tr>
+      <tr><td><code>puddleEdgeSoftness</code></td><td>0.0</td><td>0–1</td><td>Softening of puddle edges.</td></tr>
+      <tr><td><code>puddleOutlineStrength</code></td><td>0.0</td><td>0–1</td><td>Outline strength around puddles.</td></tr>
+      <tr><td><code>puddleBloodColor</code></td><td>940616</td><td>hex RGB</td><td>Base red blood color for puddles.</td></tr>
+      <tr><td><code>puddleOutlineColor</code></td><td>21040a</td><td>hex RGB</td><td>Puddle outline color.</td></tr>
+    </table></div>
+  </details>
+
+  <details open id="cfg-gibbed">
+    <summary>gibbed — bundled dismemberment parts</summary>
+    <div class="callout gold">
+      <strong>Quick off switch:</strong> set <code>gibbed.enabled=false</code> to turn off all bundled Gibbed parts. Use <code>world.gibbedIntegration=false</code> to keep Gibbed parts but disable Hematic's extra gib blood bursts/trails/landing stains.
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Key</th><th>Default</th><th>Range</th><th>Description</th></tr>
+      <tr><td><code>enabled</code></td><td>true</td><td>bool</td><td>Master switch for bundled Gibbed dismemberment. False = normal deaths + Hematic own gore only.</td></tr>
+      <tr><td><code>playerGibChance</code></td><td>1.0</td><td>0–1</td><td>Chance for a dying player to be gibbed.</td></tr>
+      <tr><td><code>entityGibChance</code></td><td>1.0</td><td>0–1</td><td>Chance for a dying mob to be gibbed.</td></tr>
+      <tr><td><code>perGibSpawnChance</code></td><td>1.0</td><td>0–1</td><td>Chance per gib piece once the entity is chosen to gib; at least one piece always spawns.</td></tr>
+      <tr><td><code>explosionsAlwaysGib</code></td><td>true</td><td>bool</td><td>Explosive deaths always gib regardless of entity chance.</td></tr>
+      <tr><td><code>explosionsSpawnAllGibs</code></td><td>true</td><td>bool</td><td>Explosive deaths spawn all gib pieces.</td></tr>
+      <tr><td><code>maxQueuedEntities</code></td><td>20</td><td>1–128</td><td>Maximum dying entities queued for gibbing at once.</td></tr>
+      <tr><td><code>entityBlacklist</code></td><td>see below</td><td>string list</td><td>Entity registry names excluded from gibbing; supports <code>modid:*</code>.</td></tr>
+      <tr><td><code>entityBlacklistIsWhitelist</code></td><td>false</td><td>bool</td><td>Invert the blacklist into a whitelist.</td></tr>
+      <tr><td><code>gibLifetimeTicks</code></td><td>320</td><td>20–2000</td><td>Total gib lifetime.</td></tr>
+      <tr><td><code>gibGroundLifetimeTicks</code></td><td>120</td><td>20–2000</td><td>Gib lifetime after resting on the ground.</td></tr>
+      <tr><td><code>collisionWidthMultiplier</code></td><td>1.0</td><td>0–1</td><td>Gib collision box width multiplier.</td></tr>
+      <tr><td><code>pushGibs</code></td><td>true</td><td>bool</td><td>Gibs push other gibs on the ground.</td></tr>
+      <tr><td><code>playersPushGibs</code></td><td>true</td><td>bool</td><td>Players push gibs on the ground.</td></tr>
+      <tr><td><code>entitiesPushGibs</code></td><td>true</td><td>bool</td><td>Other entities push gibs on the ground.</td></tr>
+      <tr><td><code>onlyCapturedEntities</code></td><td>true</td><td>bool</td><td>Require captured render context for gibbing; false uses renderer-model fallback more aggressively. Off-screen fallback still runs.</td></tr>
+      <tr><td><code>particles</code></td><td>true</td><td>bool</td><td>Spawn gib blood particles (Hematic ballistic droplets when integration is enabled).</td></tr>
+      <tr><td><code>particleAmountScale</code></td><td>1.0</td><td>0.1–5</td><td>Multiplier for gib particle count.</td></tr>
+      <tr><td><code>sounds</code></td><td>true</td><td>bool</td><td>Play Gibbed gib/land sound effects.</td></tr>
+      <tr><td><code>soundVolume</code></td><td>1.0</td><td>0–3</td><td>Volume for Gibbed gib and landing sounds.</td></tr>
+      <tr><td><code>soundPitch</code></td><td>0.9</td><td>0.3–2</td><td>Pitch for Gibbed gib and landing sounds.</td></tr>
+      <tr><td><code>landSounds</code></td><td>true</td><td>bool</td><td>Play a sound when a gib lands (requires <code>sounds</code>).</td></tr>
+      <tr><td><code>goreTextures</code></td><td>false</td><td>bool</td><td>Render all gibs with Gibbed's generic gore texture instead of entity textures.</td></tr>
+      <tr><td><code>stainGibsWithGore</code></td><td>true</td><td>bool</td><td>Overlay random gore patches on entity-textured gibs.</td></tr>
+      <tr><td><code>goreStainCoverage</code></td><td>20</td><td>0–100</td><td>Percentage of entity texture covered by gore stains.</td></tr>
+    </table></div>
+    <p class="small">Default <code>entityBlacklist</code>: <code>minecraft:slime</code>, <code>minecraft:magma_cube</code>, <code>minecraft:ender_dragon</code>, Ice and Fire dragons/bosses (<code>firedragon</code>, <code>icedragon</code>, <code>lightningdragon</code>, <code>shivaxi_dragon</code>, <code>black_frost</code>, <code>dread_queen</code>, <code>dread_lich</code>, <code>dread_knight</code>, <code>dread_thrall</code>, <code>ghost</code>, <code>gorgon</code>, <code>if_hydra</code>), Lycanites bosses/elementals (<code>amalgalich</code>, <code>asmodeus</code>, <code>rahovart</code>, <code>sylph</code>, <code>wisp</code>, <code>jengu</code>, <code>cinder</code>, <code>reiver</code>, <code>wraith</code>, <code>zephyr</code>, <code>djinn</code>, <code>grue</code>, <code>spectre</code>), Defiled Lands bosses, <code>betternether:firefly</code>, <code>charm:spectre</code>, <code>srparasites:*</code>.</p>
+  </details>
+</section>
+
+<section id="compat">
+  <h2><span class="n">11</span>Compatibility</h2>
+  <ul>
+    <li><strong>RLCraft Dregora / Forge 1.12.2:</strong> designed for Cleanroom/Forge with OptiFine, FoamFix, MixinBooter, FermiumMixins, Better Combat/RLCombat, Mo' Bends and Lycanites Mobs.</li>
+    <li><strong>Hematic core:</strong> pure Forge events, <code>WorldSavedData</code>, <code>SimpleNetworkWrapper</code>, <code>DynamicTexture</code> and <code>Tessellator</code>; no coremod ASM for Hematic's own features.</li>
+    <li><strong>Bundled Gibbed:</strong> MixinBooter late mixins with optional compat configs queued only when the target mod is installed. Handles Mo' Bends mutated armor/models, Lycanites OBJ, LLibrary, GeckoLib 3 and AzureLib gibs.</li>
+    <li><strong>Servers:</strong> Gibbed's mod container is <code>clientSideOnly</code>; Hematic keeps all server-side blood simulation server-safe and uses reflection for Gibbed config. Hematic's own HUD/keybind classes live behind <code>@SidedProxy</code>.</li>
+    <li><strong>Dedicated servers without Gibbed client:</strong> if the bundled Gibbed parts are disabled or MixinBooter is absent, Hematic gracefully skips gib sync; vanilla deaths and Hematic's own gore still work.</li>
+    <li><strong>Known coexistence note:</strong> remove standalone <code>Gibbed-*.jar</code>. Hematic does not require separate <code>config/gibbed.cfg</code>.</li>
+  </ul>
+</section>
+
+<section id="performance">
+  <h2><span class="n">12</span>Performance &amp; memory</h2>
+  <ul>
+    <li>Hard caps on physical droplets, visible films, per-chunk/per-dimension surfaces, flow fronts and debris; per-tick simulation time budget (<code>activeSpillBudgetMillis</code>).</li>
+    <li>Event pre-checks skip unstained entities; bleeding/coating work is deferred to the main server thread safely (<code>BloodWorld.defer/later</code>) so async mob ticks don't race.</li>
+    <li>Static scratch arrays in surface rendering, LRU dynamic armor blood textures (deleted on eviction/world unload/resource reload), capped item-model overlay cache with combined-quad caching and generation on model bake/reload.</li>
+    <li>Stained-item scans throttled; no per-frame list/string allocations in hot paths; Gibbed gib tracking uses direct iteration and weak maps; drip saves deferred to periodic coating sync.</li>
+    <li>Bundled Gibbed culling/limits: queued dying entity cap, cached gib model lists, render capture map pool, gore stain texture release, airborne/grounded particle throttles, configurable lifetimes.</li>
+  </ul>
+</section>
+
+<section id="architecture">
+  <h2><span class="n">13</span>Architecture at a glance</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Server simulation</h3><p><code>BloodEvents</code> → <code>BloodWorld</code> → <code>BloodStore</code> (<code>WorldSavedData</code>), <code>BloodCanvas</code>, <code>SurfaceFlow</code>, <code>SurfaceGeometry</code>, <code>EdgeSpill</code>, <code>FluidTrace</code>, <code>CombatImpact</code>, <code>Coating</code>, <code>ArrowWounds</code>, <code>WeaponBlood</code>, <code>ItemBlood</code>, <code>BloodStacking</code>, <code>BloodNetwork</code>.</p></div>
+    <div class="card"><h3>Client rendering</h3><p><code>ClientBlood</code>, <code>BloodRenderer</code>, <code>BloodAtlas</code>, <code>BloodMaterials</code>, <code>LiquidMesh</code>, <code>GoreClient</code>, <code>GorePattern</code>, <code>ImpactMist</code>, <code>BloodCoatRenderer</code>, <code>BloodArmorRenderer</code>, <code>BloodItemModels</code>, <code>BloodHudOverlay</code>, <code>WaterBlood</code>, <code>ClientEvents</code>, <code>ClientProxy</code>.</p></div>
+    <div class="card"><h3>Bundled Gibbed (<code>fonnymunkey.gibbed.*</code>)</h3><p><code>Gibbed</code> mod entry, <code>GibbedMixinLoader</code>, <code>EventHandlerClient</code>, <code>EntityGib</code>, <code>GibGenerator</code>, <code>BasicGib</code>, <code>RenderGib</code>, <code>GoreStainGenerator</code>, <code>ParticleHandler</code>, <code>SoundHandler</code>, <code>ConfigHandler</code>, compat packages for Mo' Bends/LLibrary/Lycanites/GeckoLib/AzureLib/BallisticBlood/Hematic, vanilla mixins.</p></div>
+    <div class="card"><h3>Core math</h3><p><code>Ballistics</code>, <code>Splatter</code>, <code>CombatPattern</code>, <code>CoatPattern</code>, <code>CoatCoverage</code>, <code>GorePattern</code>, <code>SurfaceField</code>, <code>SurfaceWash</code>, <code>BrushScrub</code>, <code>MopScrub</code>, <code>WaterDissolve</code>, <code>WaterMesh</code>, <code>WetHighlights</code>, <code>BloodAppearance</code>, <code>FluidPalette</code>.</p></div>
+  </div>
+  <p class="small">See <code>PORT_COVERAGE.md</code> for the 1.20→1.12 class coverage mapping and explicitly omitted original systems (paint gun/toolgun, guns, some 1.20-only render layers).</p>
+</section>
+
+<section id="build">
+  <h2><span class="n">14</span>Building &amp; verification</h2>
+  <pre><code>cd custommods/Hematic
+./gradlew clean test build --offline
+
+# output:
+build/libs/hematic-1.12.2-forge-0.14.1.jar</code></pre>
+  <ul>
+    <li>Java 8 bytecode target; ForgeGradle 6 + FancyGradle patches + MixinGradle for the bundled Gibbed mixins.</li>
+    <li>Tests: <code>./gradlew test</code> runs 11 core physics tests in <code>CorePhysicsTest</code> (currently 11/11 pass).</li>
+    <li>Built JAR includes: Hematic classes/resources, bundled Gibbed classes/assets/mixins/refmap, both <code>@Mod</code> entries in <code>mcmod.info</code>, and license texts under <code>META-INF/</code>.</li>
+    <li>Standalone modified Gibbed source remains at <code>../Gibbed</code> for upstream development; the Hematic repo contains the vendored copy used for the single-JAR build.</li>
+  </ul>
+</section>
+
+<section id="licenses">
+  <h2><span class="n">15</span>Licenses, credits &amp; upstream links</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Hematic</h3>
+      <p><strong>Hematic: Blood Physics</strong> by <strong>litewer</strong>.<br>
+      Upstream: <a href="https://github.com/Litewer/Hematic">github.com/Litewer/Hematic</a><br>
+      Project: <a href="https://www.curseforge.com/minecraft/mc-mods/hematic">CurseForge</a><br>
+      License: <strong>Hematic Custom License 1.0</strong> — see <a href="LICENSE">LICENSE</a>; previously released MIT versions retain their MIT permissions — see <a href="LICENSE-LEGACY-MIT">LICENSE-LEGACY-MIT</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Bundled Gibbed</h3>
+      <p><strong>Mob-Dismemberment</strong> by <strong>iChun</strong> — <a href="https://github.com/iChun/Mob-Dismemberment">github.com/iChun/Mob-Dismemberment</a><br>
+      <strong>Gibbed</strong> by <strong>fonnymunkey / FermiumModding</strong> — <a href="https://github.com/FermiumModding/Gibbed">github.com/FermiumModding/Gibbed</a><br>
+      License: <strong>LGPL-3.0-or-later</strong> — full texts in <a href="licenses/Gibbed/COPYING.LESSER">COPYING.LESSER</a> (LGPLv3) and <a href="licenses/Gibbed/COPYING">COPYING</a> (GPLv3). The bundled copy carries our Hematic integration patches; source is included in this repository.</p>
+    </div>
+  </div>
+  <p>Full attribution and third-party notices: <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+  <footer>
+    <div class="footer-links">
+      <a href="#overview">Back to top</a>
+      <a href="README.html">HTML README</a>
+      <a href="README.md">Markdown README</a>
+      <a href="PORT_COVERAGE.md">Port coverage</a>
+      <a href="THIRD_PARTY_NOTICES.md">Third-party notices</a>
+    </div>
+    <p>Hematic 1.12.2 port — built for Forge 14.23.5.2860 / Cleanroom and RLCraft Dregora. Bundles a modified Gibbed 1.0.5 under LGPLv3. Hematic is © 2026 litewer; see LICENSE for terms.</p>
+  </footer>
+</section>
+
+</main>
+</div>
+</body>
+</html>

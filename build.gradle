@@ -1,0 +1,124 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version "${forge_gradle_version}"
+    id 'wtf.gofancy.fancygradle' version "${fancy_gradle_version}"
+    id 'org.spongepowered.mixin' version "${mixin_gradle_version}"
+}
+
+version = mod_version
+group = maven_group
+base.archivesName = archives_base_name
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(8)
+
+minecraft {
+    mappings channel: mappings_channel, version: mappings_version
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+        }
+        server {
+            workingDirectory project.file('runServer')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            args 'nogui'
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://www.cursemaven.com' }
+    maven { url = 'https://maven.cleanroommc.com' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // MixinBooter loader API (MixinBooter is present in RLCraft/Cleanroom stacks).
+    compileOnly "zone.rong:mixinbooter:11.11"
+
+    // Mixin + MixinExtras for the bundled Gibbed client hooks.
+    implementation "org.spongepowered:mixin:${mixin_version}"
+    annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
+    implementation "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
+    annotationProcessor "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
+
+    // Optional runtime compatibility targets used by bundled Gibbed (not shaded into the jar).
+    implementation fg.deobf("curse.maven:mobends-${mobends_version}")
+    implementation fg.deobf("curse.maven:llibrary-${llibrary_version}")
+    implementation fg.deobf("curse.maven:lycanitesmobs-${lycanitesmobs_version}")
+    implementation fg.deobf("curse.maven:geckolib-${geckolib_version}")
+    implementation fg.deobf("curse.maven:azurelib-${azurelib_version}")
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+mixin {
+    add sourceSets.main, "mixins.gibbed.refmap.json"
+}
+
+fancyGradle {
+    patches {
+        resources
+        coremods
+        asm
+        mergetool
+    }
+}
+
+processResources {
+    def replaceProperties = [
+            'mod_id'         : mod_id,
+            'mod_name'       : mod_name,
+            'version'        : mod_version,
+            'mcversion'      : minecraft_version,
+            'mod_description': mod_description,
+            'mod_author'     : mod_author
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching('mcmod.info') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(org.gradle.api.tasks.bundling.AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+jar {
+    from('LICENSE') { into 'META-INF'; rename { 'LICENSE-Hematic.txt' } }
+    from('LICENSE-LEGACY-MIT') { into 'META-INF'; rename { 'LICENSE-Hematic-LEGACY-MIT.txt' } }
+    from('LICENSE-GRADLE-APACHE-2.0') { into 'META-INF'; rename { 'LICENSE-Gradle-APACHE-2.0.txt' } }
+    from('licenses/Gibbed/COPYING') { into 'META-INF'; rename { 'LICENSE-Gibbed-GPLv3.txt' } }
+    from('licenses/Gibbed/COPYING.LESSER') { into 'META-INF'; rename { 'LICENSE-Gibbed-LGPLv3.txt' } }
+    manifest {
+        def attr = [:]
+        attr['Specification-Title']         = mod_name
+        attr['Specification-Vendor']        = mod_author
+        attr['Specification-Version']       = '1'
+        attr['Implementation-Title']        = mod_name
+        attr['Implementation-Vendor']       = mod_author
+        attr['Implementation-Version']      = mod_version
+        attr['Implementation-Timestamp']    = new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        attributes(attr)
+    }
+}
+
+jar.finalizedBy('reobfJar')
+
+test {
+    useJUnitPlatform()
+}

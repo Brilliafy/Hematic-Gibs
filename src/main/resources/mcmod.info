@@ -1,0 +1,26 @@
+[
+  {
+    "modid": "${mod_id}",
+    "name": "${mod_name}",
+    "description": "${mod_description}",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["${mod_author}"],
+    "credits": "Ported to 1.12.2 Cleanroom/Forge; bundles a modified Gibbed (LGPLv3, see licenses/Gibbed)",
+    "logoFile": "logo.png",
+    "updateJSON": ""
+  },
+  {
+    "modid": "gibbed",
+    "name": "Gibbed (bundled in Hematic)",
+    "description": "Bundled dismemberment library: bursts entities into dynamic gib models. Original by iChun (MobDismemberment), maintained by fonnymunkey (Gibbed), modified and integrated by Hematic.",
+    "version": "1.0.5",
+    "mcversion": "1.12.2",
+    "url": "https://github.com/FermiumModding/Gibbed",
+    "updateUrl": "",
+    "authorList": ["iChun (MobDismemberment)", "fonnymunkey (Gibbed)"],
+    "credits": "LGPLv3.0; bundled and patched for Hematic",
+    "logoFile": "icon.png",
+    "dependencies": []
+  }
+]

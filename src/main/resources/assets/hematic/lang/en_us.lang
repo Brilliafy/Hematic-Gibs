@@ -1,0 +1,10 @@
+item.hematic.brush=Cleaning Brush
+item.hematic.paint_gun=Hematic Blood Toolgun
+brush.hematic.controls=Hold RMB and sweep across the surface
+brush.hematic.dirt=Bristle dirt: %s%%
+brush.hematic.rinse=Shift + RMB on water to rinse
+brush.hematic.rinsed=Brush rinsed clean
+key.categories.hematic=Hematic
+key.hematic.toggle=Show / hide blood
+message.hematic.visible=Blood visuals enabled
+message.hematic.hidden=Blood visuals hidden

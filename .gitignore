@@ -1,0 +1,42 @@
+# Gradle
+.gradle/
+GRADLE_USER_HOME/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+bin/
+
+# Run
+run/
+logs/
+.milestone-a-backup/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# CLAUDE.md tokens
+CLAUDE.md
+CLAUDE-*.md
+run-client-a/
+run-client-b/
+.grapple-*/
+*.log
+*.patch
+tmp/
+scripts/__pycache__/
+*.pyc
+
+# Dev-only third-party mods for compat testing
+devlibs/
+
+# dev server
+runServer/
