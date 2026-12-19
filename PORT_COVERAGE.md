@@ -6,24 +6,24 @@ Jar contents: **196 class files / 84 top-level classes**; CFR emitted **84/84 `.
 ## Ported classes (blood physics / cleaning / brush / rendering)
 
 ### Main (`dev.litewer.hematic`)
-- `hematic` (`Hematic.java`) — mod entry, config load, network registration, item registration, command.
-- `BloodEvents.java` — Forge 1.12 events: hurt blood, entity tick pre-check, world tick, block break/neighbour, explosions, chunk watch, tracking/login, brush block-deny/logout/dimension cleanup.
-- `BloodWorld.java` — complete port of combat spray, ballistic flight, deposits, wet fronts, flows, edge spill, ceilings, support changes, water dissolve, drying/rain/fade, footprints/transfer, brush scrub, mop scrub helpers, wounds, blast death, gore dispatch, damage budgets. Removed only `gunInjury`/`flushInjuries`/`throughSpray`/`pendingGunInjuries` (gun compatibility omitted per request).
-- `BloodStore.java` — `WorldSavedData` port of NBT surface/flow persistence.
-- `BloodNetwork.java` — client messages (`Films`, `Drops`, `Coat`, `Dissolves`, `Gore`) plus client→server `GibImpact` for landed Gibbed gibs, replacing the 1.20 `SimpleChannel`.
-- `BrushItem.java`, `BrushController.java` — single cleaning brush + server stroke rhythm/coplanar scrubbing.
-- `ItemBlood.java` — synced NBT blood on dropped `EntityItem`s (stain/hit/wash/ground pickup, 24-byte coating region mirror).
-- `GibbedCompat.java` — reflection-only 1.12.2 Gibbed mod detection/config mirror for server-side gibbed death bursts (no compile dependency).
-- `GibbedHooks.java` — public bridge invoked by modified Gibbed (`../Gibbed` source clone) for exact entity pigment/volume, real gib creation bursts and exact landing notifications.
-- `BloodSounds.java` — server-side layered vanilla wet/gore sound effects (impacts, gibs, landings, brush).
-- `EntityBlood.java` — species palettes, volume/stain scale, config overrides (all living mobs bleed; 1.20 `hematic:bloodless` entity tag data pack is absent by default).
-- `Coating.java` — per-entity 8-region coating + sole state, NBT, age/wash/run-down.
-- `CombatImpact.java` — 1.12 `DamageSource` → impact kind/origin/direction/tangent.
-- `ArrowWounds.java` — arrow splash/coat + streaming puncture bleed (1.12 has no arrow-count field; stream starts immediately).
-- `WeaponBlood.java` — weapon NBT staining, washing, fling-after-hit.
-- `FluidTrace.java` — 1.12 replacement for 1.20 clip context: block DDA, collision-box hits, water volumes/heights, water/liquid detection.
-- `SurfaceKey.java`, `SurfaceGeometry.java`, `EdgeSpill.java`, `SnowSupport.java` — 1.12 block/face/plane identity, collision-box shape sampling, edge spill geometry, snow layer reseating.
-- `HematicConfig.java`, `CommandHematic.java`, `CommonProxy.java` — config, commands, proxy.
+- `hematic` (`Hematic.java`) - mod entry, config load, network registration, item registration, command.
+- `BloodEvents.java` - Forge 1.12 events: hurt blood, entity tick pre-check, world tick, block break/neighbour, explosions, chunk watch, tracking/login, brush block-deny/logout/dimension cleanup.
+- `BloodWorld.java` - complete port of combat spray, ballistic flight, deposits, wet fronts, flows, edge spill, ceilings, support changes, water dissolve, drying/rain/fade, footprints/transfer, brush scrub, mop scrub helpers, wounds, blast death, gore dispatch, damage budgets. Removed only `gunInjury`/`flushInjuries`/`throughSpray`/`pendingGunInjuries` (gun compatibility omitted per request).
+- `BloodStore.java` - `WorldSavedData` port of NBT surface/flow persistence.
+- `BloodNetwork.java` - client messages (`Films`, `Drops`, `Coat`, `Dissolves`, `Gore`) plus client→server `GibImpact` for landed Gibbed gibs, replacing the 1.20 `SimpleChannel`.
+- `BrushItem.java`, `BrushController.java` - single cleaning brush + server stroke rhythm/coplanar scrubbing.
+- `ItemBlood.java` - synced NBT blood on dropped `EntityItem`s (stain/hit/wash/ground pickup, 24-byte coating region mirror).
+- `GibbedCompat.java` - reflection-only 1.12.2 Gibbed mod detection/config mirror for server-side gibbed death bursts (no compile dependency).
+- `GibbedHooks.java` - public bridge invoked by modified Gibbed (`../Gibbed` source clone) for exact entity pigment/volume, real gib creation bursts and exact landing notifications.
+- `BloodSounds.java` - server-side layered vanilla wet/gore sound effects (impacts, gibs, landings, brush).
+- `EntityBlood.java` - species palettes, volume/stain scale, config overrides (all living mobs bleed; 1.20 `hematic:bloodless` entity tag data pack is absent by default).
+- `Coating.java` - per-entity 8-region coating + sole state, NBT, age/wash/run-down.
+- `CombatImpact.java` - 1.12 `DamageSource` → impact kind/origin/direction/tangent.
+- `ArrowWounds.java` - arrow splash/coat + streaming puncture bleed (1.12 has no arrow-count field; stream starts immediately).
+- `WeaponBlood.java` - weapon NBT staining, washing, fling-after-hit.
+- `FluidTrace.java` - 1.12 replacement for 1.20 clip context: block DDA, collision-box hits, water volumes/heights, water/liquid detection.
+- `SurfaceKey.java`, `SurfaceGeometry.java`, `EdgeSpill.java`, `SnowSupport.java` - 1.12 block/face/plane identity, collision-box shape sampling, edge spill geometry, snow layer reseating.
+- `HematicConfig.java`, `CommandHematic.java`, `CommonProxy.java` - config, commands, proxy.
 
 ### Core (`dev.litewer.hematic.core`)
 - `Ballistics.java`, `Splatter.java`, `BloodCanvas.java`, `SurfaceFlow.java`, `SurfaceField.java`
@@ -34,15 +34,15 @@ Jar contents: **196 class files / 84 top-level classes**; CFR emitted **84/84 `.
 - New helpers: `Vec.java` (1.12 `Vec3d` lerp/horizontal/yaw helpers), `EnumFacingRef.java` (unused marker helper).
 
 ### Client (`dev.litewer.hematic.client`)
-- `ClientBlood.java` — client film/drop/coat/dissolve mirror, geometry refresh.
-- `BloodAtlas.java` — dynamic 1.12 `DynamicTexture` atlas replacing 1.20 shader atlas.
-- `BloodRenderer.java` — RenderWorldLastEvent Tessellator renderer for films/drops/mist/gore.
+- `ClientBlood.java` - client film/drop/coat/dissolve mirror, geometry refresh.
+- `BloodAtlas.java` - dynamic 1.12 `DynamicTexture` atlas replacing 1.20 shader atlas.
+- `BloodRenderer.java` - RenderWorldLastEvent Tessellator renderer for films/drops/mist/gore.
 - `LiquidMesh.java`, `ImpactMist.java`, `GoreClient.java`, `ClientLight.java`, `PuddleAppearance.java`.
 - `WaterMedium.java`, `WaterBlood.java`, `BloodMaterials.java`.
-- `GibbedClient.java` — full Gibbed client integration: direct modified-Gibbed hooks (`onGibsCreated`/`onExternalLanding`) + class-name fallback tracker, entity-palette trails, local bursts/gore, landing impact batching (`GibImpact` packets).
-- `BloodCoatRenderer.java` — `RenderLivingEvent.Post` translucent blood overlay; per-region passes for `ModelBiped`/`ModelQuadruped` (head/torso/arms/legs) with whole-model fallback + `white.png` tint.
-- `BloodHudOverlay.java` + `textures/gui/blood_hud.png` — screen-edge blood splatter / low-health vignette with damage pulse and blood-coating fade.
-- `ClientEvents.java`, `ClientProxy.java` — render/tick/keybind/diagnostics/colour handler; bloody-item drip ticks and render events; Gibbed hook callbacks.
+- `GibbedClient.java` - full Gibbed client integration: direct modified-Gibbed hooks (`onGibsCreated`/`onExternalLanding`) + class-name fallback tracker, entity-palette trails, local bursts/gore, landing impact batching (`GibImpact` packets).
+- `BloodCoatRenderer.java` - `RenderLivingEvent.Post` translucent blood overlay; per-region passes for `ModelBiped`/`ModelQuadruped` (head/torso/arms/legs) with whole-model fallback + `white.png` tint.
+- `BloodHudOverlay.java` + `textures/gui/blood_hud.png` - screen-edge blood splatter / low-health vignette with damage pulse and blood-coating fade.
+- `ClientEvents.java`, `ClientProxy.java` - render/tick/keybind/diagnostics/colour handler; bloody-item drip ticks and render events; Gibbed hook callbacks.
 
 ## Explicitly omitted (requested: guns/items not needed; blood physics/water/brush only)
 

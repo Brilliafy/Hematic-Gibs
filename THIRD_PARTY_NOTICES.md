@@ -2,9 +2,9 @@
 
 ## Hematic
 
-- **Hematic: Blood Physics** — © 2026 litewer
+- **Hematic: Blood Physics** - © 2026 litewer
 - Upstream: <https://github.com/Litewer/Hematic>
-- License: **Hematic Custom License 1.0** — full text in [`LICENSE`](LICENSE).
+- License: **Hematic Custom License 1.0** - full text in [`LICENSE`](LICENSE).
 - Previously distributed MIT versions retain their MIT permissions; the original
   MIT text is preserved in [`LICENSE-LEGACY-MIT`](LICENSE-LEGACY-MIT).
 - This 1.12.2 Forge/Cleanroom port and its modifications are distributed under
@@ -26,10 +26,10 @@ Original upstream third-party notice:
 
 ## Bundled Gibbed (modified)
 
-This mod JAR bundles a modified copy of **Gibbed 1.12.2 — 1.0.5**:
+This mod JAR bundles a modified copy of **Gibbed 1.12.2 - 1.0.5**:
 
-- **Original Mob-Dismemberment** by **iChun** — <https://github.com/iChun/Mob-Dismemberment>
-- **Gibbed** by **fonnymunkey / FermiumModding** — <https://github.com/FermiumModding/Gibbed>
+- **Original Mob-Dismemberment** by **iChun** - <https://github.com/iChun/Mob-Dismemberment>
+- **Gibbed** by **fonnymunkey / FermiumModding** - <https://github.com/FermiumModding/Gibbed>
 - License: **GNU Lesser General Public License v3.0 (LGPL-3.0-or-later)**.
 - The LGPLv3 text is included in [`licenses/Gibbed/COPYING.LESSER`](licenses/Gibbed/COPYING.LESSER)
   and the GPLv3 base text in [`licenses/Gibbed/COPYING`](licenses/Gibbed/COPYING).
@@ -53,7 +53,7 @@ Modifications made for the Hematic bundle:
 
 ## Runtime/build libraries
 
-- **MixinBooter** (required for the bundled Gibbed mixins in RLCraft/Cleanroom) —
+- **MixinBooter** (required for the bundled Gibbed mixins in RLCraft/Cleanroom) - 
   <https://github.com/CleanroomMC/MixinBooter>
 - Optional compatibility targets compiled against but not bundled: Mo' Bends,
   LLibrary, Lycanites Mobs, GeckoLib 3, AzureLib, FermiumBooter (in the original
