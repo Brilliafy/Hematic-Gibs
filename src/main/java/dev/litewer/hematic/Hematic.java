@@ -2,6 +2,7 @@ package dev.litewer.hematic;
 
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -27,6 +28,8 @@ public final class Hematic {
     public static final Logger LOGGER = LogManager.getLogger(ID);
 
     public static final BrushItem BRUSH = new BrushItem();
+    public static final SoundEvent BRUSH_SOUND = new SoundEvent(new ResourceLocation(Hematic.ID, "brush"))
+            .setRegistryName(Hematic.ID, "brush");
 
     @SidedProxy(clientSide = "dev.litewer.hematic.client.ClientProxy",
             serverSide = "dev.litewer.hematic.CommonProxy")
@@ -59,6 +62,11 @@ public final class Hematic {
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
         event.getRegistry().register(BRUSH);
+    }
+
+    @SubscribeEvent
+    public static void registerSounds(RegistryEvent.Register<SoundEvent> event) {
+        event.getRegistry().register(BRUSH_SOUND);
     }
 
     public static ResourceLocation id(String path) {

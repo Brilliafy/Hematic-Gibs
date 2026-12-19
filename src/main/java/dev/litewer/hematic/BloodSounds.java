@@ -46,9 +46,9 @@ public final class BloodSounds {
 
     public static void brush(World world, Vec3d pos, float amount) {
         if (!HematicConfig.bloodSounds || world == null || world.isRemote || pos == null || amount <= 0.0f) return;
-        float volume = MathHelper.clamp(0.08f + amount * 0.05f, 0.06f, 0.32f);
-        world.playSound(null, pos.x, pos.y, pos.z, SoundEvents.BLOCK_SLIME_HIT,
-                SoundCategory.PLAYERS, volume, 0.75f + world.rand.nextFloat() * 0.35f);
+        float volume = MathHelper.clamp(0.16f + amount * 0.08f, 0.12f, 0.45f);
+        world.playSound(null, pos.x, pos.y, pos.z, Hematic.BRUSH_SOUND,
+                SoundCategory.PLAYERS, volume, 0.94f + world.rand.nextFloat() * 0.12f);
     }
 
     private BloodSounds() {

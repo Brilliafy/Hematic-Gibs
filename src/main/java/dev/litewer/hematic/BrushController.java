@@ -57,6 +57,25 @@ public final class BrushController {
             s = new Stroke();
             STROKES.put(player.getUniqueID(), s);
         }
+        // Scrubbing only starts and continues while the camera is actually turned
+        // left/right or up/down. Holding RMB without looking around does nothing.
+        float yaw = player.rotationYaw;
+        float pitch = player.rotationPitch;
+        if (!s.hasRotation) {
+            s.hasRotation = true;
+            s.lastYaw = yaw;
+            s.lastPitch = pitch;
+        }
+        float deltaYaw = net.minecraft.util.math.MathHelper.wrapDegrees(yaw - s.lastYaw);
+        float deltaPitch = pitch - s.lastPitch;
+        s.lastYaw = yaw;
+        s.lastPitch = pitch;
+        if (Math.abs(deltaYaw) + Math.abs(deltaPitch) < 0.05f) {
+            s.previous = null;
+            s.rhythm.quality = 0.0f;
+            s.rhythm.combo = 0;
+            return 0.0f;
+        }
         WorldServer level = player.getServerWorld();
         long now = level.getTotalWorldTime();
         int elapsed = s.tick == Long.MIN_VALUE ? 1 : (int) Math.max(0L, Math.min(20L, now - s.tick));
@@ -91,7 +110,10 @@ public final class BrushController {
                 BrushItem.load(stack) / 24.0f);
         if (picked > 0.0f) {
             BrushItem.absorb(stack, picked, player, world.lastBrushPigment);
-            BloodSounds.brush(level, hit.hitVec, picked);
+            if (now - s.lastSoundTick >= 8L) {
+                s.lastSoundTick = now;
+                BloodSounds.brush(level, hit.hitVec, picked);
+            }
         }
         return picked;
     }
@@ -101,8 +123,12 @@ public final class BrushController {
 
     private static final class Stroke {
         long tick = Long.MIN_VALUE;
+        long lastSoundTick = Long.MIN_VALUE;
         RayTraceResult previous;
         int dimension = Integer.MIN_VALUE;
+        float lastYaw;
+        float lastPitch;
+        boolean hasRotation;
         final MopScrub.Rhythm rhythm = new MopScrub.Rhythm();
     }
 }

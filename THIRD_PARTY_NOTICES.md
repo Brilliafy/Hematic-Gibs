@@ -61,3 +61,12 @@ Modifications made for the Hematic bundle:
 - These libraries are not relicensed by this project; they remain under their
   respective licenses and are not included in the Hematic JAR except for the
   modified Gibbed code and assets described above.
+
+## Brush scrubbing sound
+
+The brush scrubbing sound in `src/main/resources/assets/hematic/sounds/brush.ogg` was converted from the MP3 track "brush-83215" by **freesound_community** on Pixabay:
+
+- Author profile: <https://pixabay.com/users/freesound_community-46691455/>
+- Source: <https://pixabay.com/sound-effects/brush-83215/>
+
+Credit: freesound_community on Pixabay.

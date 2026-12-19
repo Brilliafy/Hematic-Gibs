@@ -6,9 +6,11 @@ import dev.litewer.hematic.CommonProxy;
 import dev.litewer.hematic.Hematic;
 import dev.litewer.hematic.HematicConfig;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.color.IItemColor;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 
@@ -18,6 +20,8 @@ public final class ClientProxy extends CommonProxy {
     public void preInit() {
         ClientRegistry.registerKeyBinding(ClientEvents.TOGGLE);
         MinecraftForge.EVENT_BUS.register(new BloodItemModels());
+        ModelLoader.setCustomModelResourceLocation(Hematic.BRUSH, 0,
+                new ModelResourceLocation(Hematic.BRUSH.getRegistryName(), "inventory"));
     }
 
     @Override

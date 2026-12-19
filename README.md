@@ -139,7 +139,7 @@ Press **H** to toggle all blood visuals, and enable `client.performanceOverlay` 
 
 The mod adds one utility item, `hematic:brush`.
 
-Hold right click and sweep across a surface to scrub blood into the brush. This smears and gradually removes stains while filling the brush and wearing the bristles. Shift and right click on water, or use it while standing in water, rinses the brush clean and dissolves collected blood. The tooltip shows controls, bristle dirt percentage and rinse hint, and bristles tint with the absorbed fluid.
+Craft the brush with three planks and six wool blocks in the vanilla crafting table (three planks down the left column and wool filling the other two columns). Hold right click and move your camera left, right, up or down across a bloodied surface to scrub blood into the brush. Holding still does not clean anything. Scrubbing smears and gradually removes stains while filling the brush and wearing the bristles. Shift and right click on water, or use it while standing in water, rinses the brush clean and dissolves collected blood. The tooltip shows controls, bristle dirt percentage and rinse hint, and bristles tint with the absorbed fluid.
 
 ---
 
@@ -344,5 +344,7 @@ Hematic is distributed under the **Hematic Custom License 1.0**, included in [LI
 **Mob-Dismemberment** was created by **iChun** at [github.com/iChun/Mob-Dismemberment](https://github.com/iChun/Mob-Dismemberment). **Gibbed** is maintained by **fonnymunkey and FermiumModding** at [github.com/FermiumModding/Gibbed](https://github.com/FermiumModding/Gibbed).
 
 Gibbed is licensed under **LGPL-3.0-or-later**. The full texts are in [licenses/Gibbed/COPYING.LESSER](licenses/Gibbed/COPYING.LESSER) and [licenses/Gibbed/COPYING](licenses/Gibbed/COPYING). The bundled copy includes Hematic integration patches, and its source is part of this repository.
+
+The brush scrubbing sound was converted from the MP3 track "brush-83215" by **freesound_community** on Pixabay. Credit: <https://pixabay.com/users/freesound_community-46691455/>
 
 Full attribution and third party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

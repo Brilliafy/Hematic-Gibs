@@ -1,6 +1,6 @@
-item.hematic.brush=Cleaning Brush
+item.hematic.brush.name=Cleaning Brush
 item.hematic.paint_gun=Hematic Blood Toolgun
-brush.hematic.controls=Hold RMB and sweep across the surface
+brush.hematic.controls=Hold RMB and move camera left/right or up/down to scrub
 brush.hematic.dirt=Bristle dirt: %s%%
 brush.hematic.rinse=Shift + RMB on water to rinse
 brush.hematic.rinsed=Brush rinsed clean

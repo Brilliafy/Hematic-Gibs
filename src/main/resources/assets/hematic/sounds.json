@@ -1,0 +1,11 @@
+{
+  "brush": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "hematic:brush",
+        "stream": false
+      }
+    ]
+  }
+}
