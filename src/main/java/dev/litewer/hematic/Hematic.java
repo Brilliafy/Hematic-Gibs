@@ -17,7 +17,7 @@ import org.apache.logging.log4j.Logger;
  * Hematic 0.14.1 port for Minecraft 1.12.2 (Forge + Cleanroom).
  * Focuses on blood physics, surface stains, water cleaning and the cleaning brush.
  */
-@Mod(modid = Hematic.ID, name = "Hematic", version = Hematic.VERSION,
+@Mod(modid = Hematic.ID, name = "Hematic Gibs", version = Hematic.VERSION,
         acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "after:forge@[14.23.5.2859,);after:mixinbooter")
 @Mod.EventBusSubscriber(modid = Hematic.ID)

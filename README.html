@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hematic 1.12.2 — Blood Physics &amp; Bundled Gibbed</title>
+<title>Hematic Gibs 1.12.2 — Blood Physics &amp; Bundled Gibbed</title>
 <style>
 :root{
   --bg:#0c090b; --panel:#151013; --panel2:#1d1519; --line:#3a2229;
@@ -103,8 +103,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 10px;colo
   <div class="hero-inner">
     <img class="hero-logo" src="src/main/resources/logo.png" alt="Hematic logo">
     <div>
-      <h1>Hematic <span>1.12.2</span></h1>
-      <p class="subtitle">Blood physics, puddle simulation, per-pixel blood on items and armor, water cleaning, and a modified <strong>Gibbed</strong> dismemberment system bundled right inside the mod.</p>
+      <h1>Hematic <span>Gibs</span></h1>
+      <p class="subtitle">Unified Hematic + Gibbed mod for Minecraft 1.12.2: blood physics, puddle simulation, per-pixel blood on items and armor, water cleaning, and a modified <strong>Gibbed</strong> dismemberment system bundled right inside the mod.</p>
       <div class="badges">
         <span class="badge red">Minecraft 1.12.2</span>
         <span class="badge">Forge 14.23.5.2860</span>
@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 10px;colo
 
   <h3>Installation</h3>
   <ol>
-    <li>Build or obtain <code>hematic-1.12.2-forge-0.14.1.jar</code>.</li>
+    <li>Build or obtain <code>hematic-gibs-1.12.2-forge-0.14.1.jar</code>.</li>
     <li>Put it in the instance's <code>mods/</code> folder.</li>
     <li><strong>Remove any separate <code>Gibbed-*.jar</code></strong> from the same <code>mods/</code> folder — the modified Gibbed is inside the Hematic JAR.</li>
     <li>Install the same Hematic JAR on the server and clients if playing multiplayer.</li>
@@ -469,7 +469,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 10px;colo
 ./gradlew clean test build --offline
 
 # output:
-build/libs/hematic-1.12.2-forge-0.14.1.jar</code></pre>
+build/libs/hematic-gibs-1.12.2-forge-0.14.1.jar</code></pre>
   <ul>
     <li>Java 8 bytecode target; ForgeGradle 6 + FancyGradle patches + MixinGradle for the bundled Gibbed mixins.</li>
     <li>Tests: <code>./gradlew test</code> runs 11 core physics tests in <code>CorePhysicsTest</code> (currently 11/11 pass).</li>
@@ -504,7 +504,7 @@ build/libs/hematic-1.12.2-forge-0.14.1.jar</code></pre>
       <a href="PORT_COVERAGE.md">Port coverage</a>
       <a href="THIRD_PARTY_NOTICES.md">Third-party notices</a>
     </div>
-    <p>Hematic 1.12.2 port — built for Forge 14.23.5.2860 / Cleanroom and RLCraft Dregora. Bundles a modified Gibbed 1.0.5 under LGPLv3. Hematic is © 2026 litewer; see LICENSE for terms.</p>
+    <p>Hematic Gibs 1.12.2 — unified Hematic + modified Gibbed sources; built for Forge 14.23.5.2860 / Cleanroom and RLCraft Dregora. Bundles a modified Gibbed 1.0.5 under LGPLv3. Hematic is © 2026 litewer; see LICENSE for terms.</p>
   </footer>
 </section>
 

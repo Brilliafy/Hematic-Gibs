@@ -12,7 +12,7 @@
   },
   {
     "modid": "gibbed",
-    "name": "Gibbed (bundled in Hematic)",
+    "name": "Gibbed (bundled in Hematic Gibs)",
     "description": "Bundled dismemberment library: bursts entities into dynamic gib models. Original by iChun (MobDismemberment), maintained by fonnymunkey (Gibbed), modified and integrated by Hematic.",
     "version": "1.0.5",
     "mcversion": "1.12.2",

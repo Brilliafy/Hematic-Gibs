@@ -1,18 +1,24 @@
-# Hematic 1.12.2 — Blood Physics + Bundled Gibbed
+# Hematic Gibs — Minecraft 1.12.2 (Forge / Cleanroom)
 
 > Open **[README.html](README.html)** for the complete rich HTML documentation (features, configuration tables, bundled Gibbed details, compatibility, architecture, licenses).
 
 Blood splashes, persistent surface stains, flowing spill physics, water/rain cleaning, footprints/transfer, entity coatings, per-pixel blood on items & armor, a cleaning brush and a high-definition first-person kill splatter for **Minecraft 1.12.2** (Forge 14.23.5.2860 / Cleanroom, Java 8 bytecode).
 
-This build **bundles a modified copy of Gibbed 1.0.5** inside the Hematic JAR (`fonnymunkey.gibbed.*`), including its mixins, assets, sounds, particles, physics and optional compat code. **Remove any separate `Gibbed-*.jar`** from `mods/` before installing this JAR.
+This unified repo/mod **bundles a modified copy of Gibbed 1.0.5** inside the Hematic Gibs JAR (`fonnymunkey.gibbed.*`), including its mixins, assets, sounds, particles, physics and optional compat code. **Remove any separate `Gibbed-*.jar`** from `mods/` before installing this JAR.
 
-Built JAR: `build/libs/hematic-1.12.2-forge-0.14.1.jar`
+Built JAR: `build/libs/hematic-gibs-1.12.2-forge-0.14.1.jar`
 
 ## Requirements
 
 - Minecraft 1.12.2, Forge 14.23.5.2860 (14.23.5.2859+), Java 8 runtime target.
 - **MixinBooter** (required for the bundled Gibbed mixins; RLCraft Dregora includes `-mixinbooter-11.12.jar`). Without it Hematic still loads, but bundled Gibbed parts stay disabled.
 - Optional compile/runtime compat targets: Mo' Bends, LLibrary, Lycanites Mobs, GeckoLib 3, AzureLib, BallisticBlood (reflective optional).
+
+## Unified sources: Hematic + Gibbed
+
+Both mod source trees live in this one repository:
+- Hematic: `src/main/java/dev/litewer/hematic` + Hematic resources
+- Gibbed (modified/bundled): `src/main/java/fonnymunkey/gibbed` + `src/main/resources/assets/gibbed`, mixins/refmap, and `LICENSE`/LGPL texts
 
 ## Bundled Gibbed
 
@@ -39,7 +45,7 @@ Built JAR: `build/libs/hematic-1.12.2-forge-0.14.1.jar`
 ./gradlew clean test build --offline
 ```
 
-- Output: `build/libs/hematic-1.12.2-forge-0.14.1.jar`
+- Output: `build/libs/hematic-gibs-1.12.2-forge-0.14.1.jar`
 - Tests: 11 core physics tests in `CorePhysicsTest` (all pass).
 - The build includes MixinGradle refmap generation for bundled Gibbed and copies license texts into the JAR under `META-INF/`.
 
