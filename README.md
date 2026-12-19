@@ -17,7 +17,7 @@ Built JAR: `build/libs/hematic-1.12.2-forge-0.14.1.jar`
 ## Bundled Gibbed
 
 - The Hematic JAR registers two Forge mod containers: `hematic` and `gibbed` (`clientSideOnly`).
-- Gibbed's old FermiumBooter core plugin is replaced by `fonnymunkey.gibbed.GibbedMixinLoader` (`@MixinLoader`, `ILateMixinLoader` from MixinBooter). Compat mixin configs queue only when their target mod is present.
+- Gibbed's old FermiumBooter core plugin is replaced by `fonnymunkey.gibbed.GibbedPlugin` (Forge `FMLCorePlugin` implementing MixinBooter's `IEarlyMixinLoader`, so vanilla targets like `EntityLivingBase` are transformed before being loaded). Compat mixin configs queue only when their target mod is present.
 - Gibbed calls Hematic's `GibbedHooks` reflectively for entity pigment/volume, gib bursts, landing stains and the master switch.
 - All Gibbed settings are in **`config/hematic.cfg`** under the **`gibbed`** category (no separate `gibbed.cfg` when bundled). Set `gibbed.enabled=false` to disable Gibbed parts completely; set `world.gibbedIntegration=false` to keep parts but disable Hematic's extra gib blood effects.
 - Modified editable source remains in sibling `../Gibbed`; the vendored bundle source in this repo is under `src/main/java/fonnymunkey/gibbed` with assets/mixins in `src/main/resources`.

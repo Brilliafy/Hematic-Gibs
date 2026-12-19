@@ -2,18 +2,20 @@ package fonnymunkey.gibbed;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import zone.rong.mixinbooter.Context;
-import zone.rong.mixinbooter.ILateMixinLoader;
-import zone.rong.mixinbooter.MixinLoader;
+import zone.rong.mixinbooter.IEarlyMixinLoader;
 
 /**
- * MixinBooter late-mixin entry point for the Gibbed code bundled inside Hematic.
+ * MixinBooter early-mixin entry point for the Gibbed code bundled inside Hematic.
  * Replaces Gibbed's standalone FermiumBooter core plugin so no separate Gibbed
- * JAR or coremod manifest is required. Optional compatibility mixin configs are
- * queued only when their target mod is present.
+ * JAR is required. Early loading is necessary because vanilla EntityLivingBase
+ * and other mixin targets are loaded before late/@MixinLoader configs are queued.
+ * Optional compatibility configs are queued only when their target mod is present.
  */
-@MixinLoader
-public final class GibbedMixinLoader implements ILateMixinLoader {
+@IFMLLoadingPlugin.MCVersion("1.12.2")
+public final class GibbedPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader {
     @Override
     public List<String> getMixinConfigs() {
         return Arrays.asList(
@@ -47,5 +49,29 @@ public final class GibbedMixinLoader implements ILateMixinLoader {
             return context.isModPresent("azurelib");
         }
         return true;
+    }
+
+    @Override
+    public String[] getASMTransformerClass() {
+        return new String[0];
+    }
+
+    @Override
+    public String getModContainerClass() {
+        return null;
+    }
+
+    @Override
+    public String getSetupClass() {
+        return null;
+    }
+
+    @Override
+    public void injectData(Map<String, Object> data) {
+    }
+
+    @Override
+    public String getAccessTransformerClass() {
+        return null;
     }
 }

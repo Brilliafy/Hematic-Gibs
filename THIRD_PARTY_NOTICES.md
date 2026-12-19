@@ -45,7 +45,7 @@ Modifications made for the Hematic bundle:
 - Tuned gib physics, collision size and ground pushing for RLCraft; made
   BallisticBlood compatibility optional/reflection-only.
 - Replaced the standalone FermiumBooter core plugin in the bundled copy with a
-  MixinBooter `@MixinLoader` (`GibbedMixinLoader`) so Gibbed loads from the
+  MixinBooter `IEarlyMixinLoader` coremod plugin (`GibbedPlugin`) so Gibbed loads from the
   Hematic JAR without a separate coremod.
 - Removed Gibbed's separate `config/gibbed.cfg`; all gibbed settings are now in
   `config/hematic.cfg` under the `gibbed` category and pushed into the bundled
